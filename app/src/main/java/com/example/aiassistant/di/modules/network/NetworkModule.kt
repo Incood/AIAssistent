@@ -24,6 +24,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import java.security.cert.X509Certificate
+import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 import javax.net.ssl.SSLContext
 import javax.net.ssl.TrustManager
@@ -83,6 +84,9 @@ object CoreModule {
         sslContext.init(null, trustAllCerts, java.security.SecureRandom())
 
         return OkHttpClient.Builder()
+            .connectTimeout(30, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
             .sslSocketFactory(sslContext.socketFactory, trustAllCerts[0] as X509TrustManager)
             .hostnameVerifier { _, _ -> true }
             .build()
@@ -112,7 +116,7 @@ object CoreModule {
             .build()
 
         return Retrofit.Builder()
-            .baseUrl("https://gigachat.devices.sberbank.ru/")
+            .baseUrl("https://gigachat.devices.sberbank.ru/api/v1/")
             .client(client)
             .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()

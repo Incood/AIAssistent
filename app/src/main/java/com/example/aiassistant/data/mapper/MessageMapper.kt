@@ -8,6 +8,8 @@ fun MessageDbo.toDomain(): Message = Message(
     chatId = chatId,
     content = content,
     role = role,
+    type = type,
+    imageUrl = imageUrl,
     createdAt = createdAt,
     status = status
 )
@@ -17,6 +19,8 @@ fun Message.toEntity(): MessageDbo = MessageDbo(
     chatId = chatId,
     content = content,
     role = role,
+    type = type,
+    imageUrl = imageUrl,
     createdAt = createdAt,
     status = status,
     tokensUsed = null

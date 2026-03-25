@@ -3,6 +3,7 @@ package com.example.aiassistant.presentation.screens.chat.components
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -31,10 +32,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.rememberAsyncImagePainter
 import com.example.aiassistant.R
 import com.example.aiassistant.domain.models.Message
 import com.example.aiassistant.domain.models.MessageRole
 import com.example.aiassistant.domain.models.MessageStatus
+import com.example.aiassistant.domain.models.MessageType
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -112,17 +116,27 @@ private fun MessageContent(
                     )
                 }
             } else {
-                Text(
-                    modifier = Modifier.padding(16.dp),
-                    text = message.content,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Normal,
-                    color = when {
-                        isUserMessage -> Color.White
-                        message.status == MessageStatus.ERROR -> Color.Red
-                        else -> Color.Black
-                    }
-                )
+                if (message.type == MessageType.IMAGE && message.imageUrl != null) {
+                    Image(
+                        painter = rememberAsyncImagePainter(File(message.imageUrl)),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .size(200.dp)
+                    )
+                } else {
+                    Text(
+                        modifier = Modifier.padding(16.dp),
+                        text = message.content,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = when {
+                            isUserMessage -> Color.White
+                            message.status == MessageStatus.ERROR -> Color.Red
+                            else -> Color.Black
+                        }
+                    )
+                }
             }
         }
 

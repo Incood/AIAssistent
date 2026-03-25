@@ -8,6 +8,7 @@ import androidx.room.TypeConverters
 import com.example.aiassistant.data.database.converter.DateConverter
 import com.example.aiassistant.domain.models.MessageRole
 import com.example.aiassistant.domain.models.MessageStatus
+import com.example.aiassistant.domain.models.MessageType
 import java.util.Date
 
 @Entity(
@@ -29,6 +30,8 @@ data class MessageDbo(
     val chatId: String,
     val content: String,
     val role: MessageRole,
+    val type: MessageType = MessageType.TEXT,
+    val imageUrl: String? = null,
     val createdAt: Date,
     val status: MessageStatus,
     val tokensUsed: Int? = null
