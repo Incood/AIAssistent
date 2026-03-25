@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "561031477746",
+    "project_id": "aiassistent-fbe5a",
+    "storage_bucket": "aiassistent-fbe5a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:561031477746:android:6fc46b18d9dd2921de936b",
+        "android_client_info": {
+          "package_name": "com.example.aiassistant"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "561031477746-deqp6c90lb1drok12tjpcieqrejhtt2s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.aiassistant",
+            "certificate_hash": "8584d24245dff87cd52a1ca72d838613bf546592"
+          }
+        },
+        {
+          "client_id": "561031477746-gjgvskgsj6a195qko3alrbsttujqsh45.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3fim9WhpiDXL-5U7o4TRbl0_zHYkvH0c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "561031477746-gjgvskgsj6a195qko3alrbsttujqsh45.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
