@@ -32,7 +32,3 @@
 2. **Domain Layer:** Use Cases (бизнес-логика), независимая от фреймворков.
 3. **UI Layer:** Compose-экраны, работающие с ViewModel.
 
-## 📦 Installation
-1. Clone the repository: `git clone https://github.com`
-2. Add your `google-services.json` to the `app/` folder.
-3. Build and Run!
